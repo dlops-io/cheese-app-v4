@@ -1,15 +1,36 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
-import { Menu, X } from 'lucide-react'
+import { Menu, ShoppingCart, X } from 'lucide-react'
 import Pasture from './components/Pasture'
 import { APP_VERSION } from './lib/api'
+import { CartProvider, useCart } from './lib/cart'
 import { useGet } from './lib/useGet'
 
 const LINKS = [
+  { to: '/shop', label: 'Shop' },
   { to: '/podcasts', label: 'Podcasts' },
   { to: '/newsletters', label: 'Newsletters' },
   { to: '/about', label: 'About' },
 ]
+
+function CartLink() {
+  const { count } = useCart()
+
+  return (
+    <Link
+      to="/cart"
+      className="relative ml-auto p-2 text-muted hover:text-cream md:ml-0"
+      aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}
+    >
+      <ShoppingCart size={22} />
+      {count > 0 && (
+        <span className="absolute -top-0.5 -right-1 grid min-w-5 place-items-center rounded-full bg-cheese px-1 text-xs font-bold text-ink">
+          {count}
+        </span>
+      )}
+    </Link>
+  )
+}
 
 function Footer() {
   const { data: status } = useGet('/api/status')
@@ -36,49 +57,52 @@ export default function App() {
   const linkStyle = ({ isActive }) => (isActive ? 'text-cream' : 'hover:text-cream')
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="relative flex h-16 flex-none items-center gap-6 border-b border-line px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-bold">
-          <img src="/images/logo.png" alt="" className="size-8 rounded-full" />
-          Formaggio
-        </Link>
-        <nav className="ml-auto hidden items-center gap-6 font-semibold text-muted md:flex">
-          {LINKS.map(({ to, label }) => (
-            <NavLink key={to} to={to} className={linkStyle}>
-              {label}
-            </NavLink>
-          ))}
-          <Link to="/chat" className="rounded-full bg-cheese px-4 py-1.5 font-bold text-ink">
-            Ask the assistant
+    <CartProvider>
+      <div className="flex min-h-dvh flex-col">
+        <header className="relative flex h-16 flex-none items-center gap-3 border-b border-line px-4 md:px-6">
+          <Link to="/" className="flex items-center gap-2.5 font-display text-xl font-bold">
+            <img src="/images/logo.png" alt="" className="size-8 rounded-full" />
+            Formaggio
           </Link>
-        </nav>
-        <button
-          className="ml-auto p-2 md:hidden"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-        {menuOpen && (
-          <nav
-            className="absolute inset-x-0 top-16 z-20 grid gap-1 border-b border-line bg-panel p-3 font-semibold md:hidden"
-            onClick={() => setMenuOpen(false)}
-          >
-            {[...LINKS, { to: '/chat', label: 'Ask the assistant' }].map(({ to, label }) => (
-              <Link key={to} to={to} className="rounded-lg px-3 py-2 hover:bg-card">
+          <nav className="ml-auto hidden items-center gap-6 font-semibold text-muted md:flex">
+            {LINKS.map(({ to, label }) => (
+              <NavLink key={to} to={to} className={linkStyle}>
                 {label}
-              </Link>
+              </NavLink>
             ))}
+            <Link to="/chat" className="rounded-full bg-cheese px-4 py-1.5 font-bold text-ink">
+              Ask the assistant
+            </Link>
           </nav>
-        )}
-      </header>
+          <CartLink />
+          <button
+            className="p-2 md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+          {menuOpen && (
+            <nav
+              className="absolute inset-x-0 top-16 z-20 grid gap-1 border-b border-line bg-panel p-3 font-semibold md:hidden"
+              onClick={() => setMenuOpen(false)}
+            >
+              {[...LINKS, { to: '/chat', label: 'Ask the assistant' }].map(({ to, label }) => (
+                <Link key={to} to={to} className="rounded-lg px-3 py-2 hover:bg-card">
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </header>
 
-      <main className="flex flex-1 flex-col">
-        <Outlet />
-      </main>
+        <main className="flex flex-1 flex-col">
+          <Outlet />
+        </main>
 
-      {pathname !== '/chat' && <Footer />}
-    </div>
+        {pathname !== '/chat' && <Footer />}
+      </div>
+    </CartProvider>
   )
 }

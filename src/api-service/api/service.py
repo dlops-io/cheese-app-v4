@@ -1,6 +1,7 @@
 """Cheese App API. Everything the browser calls is under /api; the probes stay at the root.
 
 /api/newsletters, /api/podcasts      content
+/api/shop                            the mock cheese shop (see routers/shop.py)
 /api/llm, /api/llm-cnn, /api/llm-rag chat, one router per mode (see routers/chat.py)
 /api/docs                            FastAPI's interactive docs
 /healthz                             liveness: the process is up
@@ -14,7 +15,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import JSONResponse
 from google.api_core.exceptions import GoogleAPIError
 
-from api.routers import chat, newsletter, podcast
+from api.routers import chat, newsletter, podcast, shop
 from api.utils import llm_cnn_utils, llm_rag_utils, llm_utils
 
 
@@ -43,6 +44,7 @@ def get_status():
 
 app.include_router(newsletter.router, prefix="/api/newsletters")
 app.include_router(podcast.router, prefix="/api/podcasts")
+app.include_router(shop.router, prefix="/api/shop")
 app.include_router(chat.create_router("llm", llm_utils.respond), prefix="/api/llm")
 app.include_router(chat.create_router("llm-cnn", llm_cnn_utils.respond), prefix="/api/llm-cnn")
 app.include_router(chat.create_router("llm-rag", llm_rag_utils.respond), prefix="/api/llm-rag")
