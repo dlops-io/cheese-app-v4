@@ -397,3 +397,5 @@ registry and the chats:
 ```bash
 cd /app/deploy_base && pulumi destroy --stack dev -y
 ```
+
+v:1.0
