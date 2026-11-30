@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 170">
+  <!-- A sheep, facing left. Drawn for Formaggio. -->
+  <rect x="96" y="104" width="10" height="52" rx="4" fill="#5d6f9c"/>
+  <rect x="113" y="106" width="10" height="50" rx="4" fill="#4c5d89"/>
+  <rect x="152" y="106" width="10" height="50" rx="4" fill="#4c5d89"/>
+  <rect x="169" y="104" width="10" height="52" rx="4" fill="#5d6f9c"/>
+  <path d="M96 150h10v8H96zM113 150h10v8h-10zM152 150h10v8h-10zM169 150h10v8h-10z" fill="#0a1630"/>
+  <g fill="#f4f5fa">
+    <ellipse cx="134" cy="82" rx="58" ry="32"/>
+    <circle cx="86" cy="78" r="18"/>
+    <circle cx="96" cy="60" r="18"/>
+    <circle cx="116" cy="52" r="19"/>
+    <circle cx="138" cy="50" r="19"/>
+    <circle cx="160" cy="54" r="18"/>
+    <circle cx="178" cy="66" r="17"/>
+    <circle cx="188" cy="84" r="16"/>
+    <circle cx="178" cy="102" r="16"/>
+    <circle cx="156" cy="110" r="16"/>
+    <circle cx="132" cy="112" r="16"/>
+    <circle cx="108" cy="110" r="16"/>
+    <circle cx="90" cy="98" r="16"/>
+  </g>
+  <g fill="none" stroke="#d3d9ea" stroke-width="2.5" stroke-linecap="round">
+    <path d="M112 72 c4 -6 10 -6 14 0"/>
+    <path d="M140 66 c4 -6 10 -6 14 0"/>
+    <path d="M126 92 c4 -6 10 -6 14 0"/>
+    <path d="M156 88 c4 -6 10 -6 14 0"/>
+    <path d="M100 88 c4 -6 10 -6 14 0"/>
+  </g>
+  <path d="M84 66 C74 56 56 58 50 68 L40 90 C37 98 43 105 52 103 L68 96 C78 91 86 80 84 66 Z" fill="#4c5d89"/>
+  <ellipse cx="80" cy="66" rx="14" ry="5" transform="rotate(-20 80 66)" fill="#5d6f9c"/>
+  <circle cx="74" cy="58" r="9" fill="#f4f5fa"/>
+  <circle cx="64" cy="60" r="7" fill="#f4f5fa"/>
+  <circle cx="58" cy="76" r="3" fill="#f4f5fa"/>
+  <circle cx="58" cy="76" r="1.5" fill="#0a1630"/>
+  <circle cx="44" cy="94" r="1.8" fill="#0a1630"/>
+</svg>

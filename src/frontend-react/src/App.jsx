@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { Menu, X } from 'lucide-react'
+import Pasture from './components/Pasture'
 import { APP_VERSION } from './lib/api'
 import { useGet } from './lib/useGet'
 
@@ -13,13 +14,16 @@ function Footer() {
   const { data: status } = useGet('/api/status')
 
   return (
-    <footer className="mt-16 border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-4 py-7 text-sm text-muted md:px-6">
-        <p>Formaggio is a demonstration app from AC215 at Harvard University.</p>
-        <p>
-          Frontend {APP_VERSION} · API {status?.version ?? 'unknown'} · Model{' '}
-          {status?.cnn_model ?? 'loading'}
-        </p>
+    <footer className="mt-16">
+      <Pasture />
+      <div className="bg-card">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-1 px-4 py-7 text-sm text-muted md:px-6">
+          <p>Formaggio is a demonstration app from AC215 at Harvard University.</p>
+          <p>
+            Frontend {APP_VERSION} · API {status?.version ?? 'unknown'} · Model{' '}
+            {status?.cnn_model ?? 'loading'}
+          </p>
+        </div>
       </div>
     </footer>
   )

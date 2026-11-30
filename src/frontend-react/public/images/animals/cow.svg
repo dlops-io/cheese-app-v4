@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 170">
+  <!-- A Holstein cow, facing left. Drawn for Formaggio. -->
+  <path d="M204 60 C214 74 216 96 212 120" fill="none" stroke="#d6def0" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="212" cy="126" rx="6" ry="9" fill="#0a1630"/>
+  <rect x="68" y="108" width="14" height="48" rx="5" fill="#d6def0"/>
+  <rect x="88" y="110" width="13" height="46" rx="5" fill="#c3cde6"/>
+  <rect x="170" y="108" width="14" height="48" rx="5" fill="#c3cde6"/>
+  <rect x="188" y="106" width="13" height="50" rx="5" fill="#d6def0"/>
+  <path d="M68 150h14v8H68zM88 150h13v8H88zM170 150h14v8h-14zM188 150h13v8h-13z" fill="#0a1630"/>
+  <path d="M60 58 C64 44 84 40 104 42 L176 40 C198 40 210 52 208 74 L206 102 C205 114 196 120 186 120 L84 120 C70 120 62 112 60 100 Z" fill="#eef1f8"/>
+  <ellipse cx="166" cy="121" rx="12" ry="7" fill="#e7b9c3"/>
+  <path d="M108 46 C124 41 140 50 136 64 C132 78 112 77 105 66 C100 58 102 49 108 46 Z" fill="#0a1630"/>
+  <path d="M158 72 C170 64 190 70 187 86 C184 100 164 100 158 89 C154 82 154 76 158 72 Z" fill="#0a1630"/>
+  <path d="M182 41 C194 40 207 48 207 60 C198 63 186 56 182 41 Z" fill="#0a1630"/>
+  <path d="M84 96 C92 90 106 94 104 106 C102 116 88 118 82 110 C79 104 80 99 84 96 Z" fill="#0a1630"/>
+  <path d="M66 60 C58 52 50 46 40 46 C28 46 22 54 20 64 L14 92 C12 102 18 108 28 108 L38 108 C48 108 52 100 54 92 L64 78 Z" fill="#eef1f8"/>
+  <path d="M40 46 C30 46 24 52 22 60 C30 62 38 58 44 52 Z" fill="#0a1630"/>
+  <ellipse cx="27" cy="99" rx="14" ry="10" fill="#e7b9c3"/>
+  <circle cx="21" cy="100" r="2" fill="#0a1630"/>
+  <circle cx="32" cy="100" r="2" fill="#0a1630"/>
+  <circle cx="38" cy="68" r="3.2" fill="#0a1630"/>
+  <ellipse cx="60" cy="52" rx="13" ry="5" transform="rotate(-25 60 52)" fill="#c3cde6"/>
+  <path d="M46 46 C46 37 51 32 58 31" fill="none" stroke="#f6c445" stroke-width="5" stroke-linecap="round"/>
+</svg>

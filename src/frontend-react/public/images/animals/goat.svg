@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 170">
+  <!-- A goat, facing right. Drawn for Formaggio. -->
+  <path d="M74 62 L62 44 L70 45 L80 58 Z" fill="#cdd6ea"/>
+  <rect x="80" y="100" width="9" height="56" rx="4" fill="#b6c2df"/>
+  <rect x="96" y="102" width="9" height="54" rx="4" fill="#cdd6ea"/>
+  <rect x="158" y="100" width="9" height="56" rx="4" fill="#b6c2df"/>
+  <rect x="172" y="98" width="9" height="58" rx="4" fill="#cdd6ea"/>
+  <path d="M80 150h9v8h-9zM96 150h9v8h-9zM158 150h9v8h-9zM172 150h9v8h-9z" fill="#0a1630"/>
+  <path d="M70 68 C72 56 90 52 110 54 L160 54 C176 54 186 62 186 76 L184 96 C182 106 174 110 164 110 L92 110 C80 110 72 102 70 92 Z" fill="#e3e8f4"/>
+  <path d="M160 62 L176 32 L196 36 L188 76 Z" fill="#e3e8f4"/>
+  <path d="M178 28 C184 18 198 16 206 22 L222 42 C226 48 223 56 216 56 C208 56 200 50 194 44 L186 40 Z" fill="#e3e8f4"/>
+  <path d="M184 24 C180 10 168 4 156 8" fill="none" stroke="#f6c445" stroke-width="5" stroke-linecap="round"/>
+  <path d="M191 22 C189 9 179 1 167 3" fill="none" stroke="#f6c445" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="180" cy="36" rx="12" ry="4.5" transform="rotate(25 180 36)" fill="#b6c2df"/>
+  <path d="M206 52 L203 72 L213 55 Z" fill="#b6c2df"/>
+  <circle cx="200" cy="30" r="3" fill="#0a1630"/>
+  <circle cx="219" cy="47" r="1.8" fill="#0a1630"/>
+  <path d="M96 56 C120 52 150 52 172 58" fill="none" stroke="#b6c2df" stroke-width="3" stroke-linecap="round"/>
+</svg>
