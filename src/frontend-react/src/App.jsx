@@ -8,6 +8,7 @@ import { useGet } from './lib/useGet'
 const LINKS = [
   { to: '/podcasts', label: 'Podcasts' },
   { to: '/newsletters', label: 'Newsletters' },
+  { to: '/about', label: 'About' },
 ]
 
 function Footer() {
