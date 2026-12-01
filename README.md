@@ -12,8 +12,8 @@ tutorial GitHub does it for us, every time we push:
 
 ![CI/CD for the Cheese App: a git push runs CI on GitHub Actions. With /deploy-app, the Deploy app workflow pushes images to Artifact Registry and rolls them out to GKE. With /run-ml-pipeline, the ML pipeline workflow runs Vertex AI Pipelines, which write the model to the ML bucket, and the API loads it](images/ci-cd.svg)
 
-The app is `cheese-app-v3`'s, plus three containers that make the model the app's **Identify** mode
-uses:
+The app builds on `cheese-app-v3` and adds three containers that collect images, prepare the data,
+and train the model used by the app’s **Identify** mode:
 
 | Folder | What it is | Where it runs |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ uses:
 | `src/model-training/` | Fine-tunes MobileNetV2 on the photos and saves the model | Vertex AI Pipelines |
 | `src/deployment/` | The deployment container: Pulumi, the Kubernetes YAML and the scripts | Your laptop, and GitHub Actions |
 | `src/checks/` | The checks container: the linters and formatters the git hook and CI run | Your laptop, and GitHub Actions |
+| `.githooks/` | The pre-commit hook that runs the checks container before each commit | Your laptop |
 | `.github/workflows/` | The three workflows GitHub runs | GitHub Actions |
 
 ## Prerequisites
@@ -45,6 +46,8 @@ GitHub runs the workflows in your repository, with your key, so you need your ow
 3. Clone your fork, next to the **secrets** folder from `cheese-app-v3`:
 ```
    |-cheese-app-v4
+     |-.githooks
+       |---pre-commit
      |-.github
        |---workflows
      |-docs
@@ -73,8 +76,9 @@ roles:
 | `deployment` | Compute Admin, Artifact Registry Administrator, Kubernetes Engine Admin, Storage Admin, Service Account User, Service Account Admin, **Agent Platform User** | The deployment container, on your laptop and on GitHub |
 | `gcp-service` | Agent Platform User, Artifact Registry Reader | The API on GKE, and the pipeline's steps on Vertex AI |
 
-Agent Platform User is `roles/aiplatform.user`, called Vertex AI User before. Not **AI Platform Admin**:
-that is an older product's role, and with it Vertex AI answers 403.
+**Note:** The role `roles/aiplatform.user` is now called **Agent Platform User**. It was previously
+called **Vertex AI User**. Choose this role, rather than **AI Platform Admin**, which belongs to the
+older AI Platform service and does not grant the Vertex AI permissions required by this tutorial.
 
 ### Set your project
 Replace `ac215-project` with your project ID:
@@ -85,8 +89,9 @@ Replace `ac215-project` with your project ID:
 Commit and push this change, so GitHub uses your project too.
 
 ### The cluster and the ML bucket
-The workflows deploy to the cluster from `cheese-app-v3`: the stacks have the same names, so they find
-it. In the deployment container:
+The GitHub Actions workflows deploy the app to the GKE cluster you created in `cheese-app-v3`.
+They use the same Pulumi stacks to locate the existing cluster and its resources.
+Start the deployment container on your laptop:
 ```bash
 cd src/deployment
 ```
@@ -101,14 +106,16 @@ cd src/deployment
 cd /app/deploy_base && pulumi stack select dev --create && pulumi up --stack dev -y
 ```
 
-2. If your cluster is gone, create it again. About 11 minutes:
+2. If you deleted your cluster, create it again. This takes about 10 minutes:
 ```bash
 cd /app/deploy_k8s && pulumi stack select dev --create && pulumi up --stack dev -y
 ```
 
-3. Deploy the app once from here, the same way GitHub will. It builds and pushes the images, six now,
-   then rolls them out. The first time takes several minutes; the load balancer takes about 2 more
-   before the address answers:
+3. Run the deployment script once from the deployment container on your laptop to check that the
+   app deploys successfully. The script builds and pushes the six container images to Artifact
+   Registry, then deploys the app to GKE. Later, GitHub Actions will run this same script when you
+   push a commit with `/deploy-app` in its message. The first deployment takes several minutes;
+   the load balancer may need a few more minutes before you can open the app in your browser:
 ```bash
 cd /app && ./scripts/deploy-app.sh
 ```
@@ -145,7 +152,8 @@ laptop. They are listed in `.pre-commit-config.yaml`, and run by [pre-commit](ht
 git config core.hooksPath .githooks
 ```
 
-2. Commit some badly formatted Python: an import it never uses, and odd spacing:
+2. Test the pre-commit hook by creating a Python file with an unused import and incorrect spacing,
+   then attempting to commit it. The commands below create the test file and attempt the commit:
 ```bash
 printf 'import os\ndef shout( word ):\n    return word.upper( )+"!"\n' > src/data-processor/try_hook.py
 ```
@@ -185,8 +193,10 @@ The first checks the files you have staged; the second checks every file, as CI 
 tutorial runs the same checks on every file.
 
 ## Tutorial: Continuous integration
-`ci.yml` runs on every push, to any branch. It needs no key and touches nothing on Google Cloud. Like
-the hook, every job runs in Docker, in the same containers you use on your laptop:
+`ci.yml` runs in GitHub Actions whenever you push to any branch of your repository. GitHub checks
+out a copy of the repository on a GitHub-hosted runner and runs the CI jobs there. It needs no Google
+Cloud key and does not access Google Cloud resources. Each job runs in Docker, using the same
+container definitions you use on your laptop:
 
 | Job | What it checks | In which container |
 | --- | --- | --- |
