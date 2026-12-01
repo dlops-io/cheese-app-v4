@@ -5,12 +5,13 @@
 @import '@fontsource/baloo-2/latin-600.css';
 @import '@fontsource/baloo-2/latin-700.css';
 
+/* The whole palette: every page uses these names, so a new theme is a change here only */
 @theme {
-  --color-page: #0d2727;
-  --color-panel: #133738;
-  --color-card: #183f41;
+  --color-page: #0a1630;
+  --color-panel: #102248;
+  --color-card: #162c5a;
   --color-cream: #f3efe4;
-  --color-muted: #9fbab7;
+  --color-muted: #a7b5d2;
   --color-line: rgb(243 239 228 / 0.12);
   --color-line-strong: rgb(243 239 228 / 0.2);
   --color-cheese: #f6c445;

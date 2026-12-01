@@ -17,6 +17,8 @@ and the same paths reach the API in production, so nothing strips a prefix and t
 | `GET /api/podcasts?limit=` | | Podcasts, newest first |
 | `GET /api/podcasts/{id}` | | One podcast, or `404` |
 | `GET /api/podcasts/audio/{name}` | | The MP3, or `404` |
+| `GET /api/shop/products` | | The cheese shop's catalog |
+| `POST /api/shop/orders` | `{items: [{product_id, quantity}]}` | The order, priced by the API |
 | `GET /api/{mode}/chats?limit=` | `X-Session-ID` | This session's chats, newest first |
 | `GET /api/{mode}/chats/{chat_id}` | `X-Session-ID` | One chat, or `404` |
 | `POST /api/{mode}/chats` | `X-Session-ID`, `{content?, image?}` | The new chat |
@@ -43,13 +45,26 @@ and the same paths reach the API in production, so nothing strips a prefix and t
 - **In `llm-cnn` mode**, an image goes to the classifier and gets a `cnn` reply. Text goes to Gemini,
   which knows what the classifier said.
 
+## Shop
+
+A mock shop: orders are priced and numbered, never stored, charged or shipped.
+
+- **A product** is `{id, name, milk, origin, weight, price_cents, description}`. `milk` is `cow`,
+  `goat` or `sheep`, which is also the name of its drawing in `public/images/animals/`.
+- **The cart** lives in the browser (`localStorage`), as quantities by product ID.
+- **An order** sends `items`, each `{product_id, quantity}` with `quantity` from 1 to 20. The API
+  ignores any price the browser sends and returns `{order_id, placed_at, items, subtotal_cents,
+  shipping_cents, total_cents, message}`, each item with its `price_cents` and `line_cents`.
+  Shipping is $8, free from $75.
+- An empty cart, an unknown product or a quantity out of range gets `422`.
+
 ## Errors
 
 | Status | Meaning |
 | --- | --- |
 | `400` | The image could not be read |
 | `404` | No such chat or content |
-| `422` | Missing or invalid session ID, or an empty message |
+| `422` | Missing or invalid session ID, an empty message, or an order the shop cannot fill |
 | `502` | Gemini or Cloud Storage failed, with the reason in `detail` |
 | `503` | The CNN model is still loading, or Chroma is down or empty, with the reason in `detail` |
 

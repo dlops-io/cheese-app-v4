@@ -67,3 +67,6 @@ export const continueChat = (model, chatId, message) =>
 export const chatImageUrl = (model, imagePath) => `/api/${model}/${imagePath}`
 export const newsletterImageUrl = (name) => `/api/newsletters/image/${name}`
 export const podcastAudioUrl = (name) => `/api/podcasts/audio/${name}`
+
+// items: [{product_id, quantity}]; the API prices the order
+export const placeOrder = (items) => request('/api/shop/orders', { items })
